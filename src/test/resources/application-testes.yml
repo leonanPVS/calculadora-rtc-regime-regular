@@ -1,3 +1,5 @@
+RTC_API_TOKEN: credencial-ficticia-de-integracao
+
 application:
   module: api-regime-geral
   db:
