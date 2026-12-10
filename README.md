@@ -154,6 +154,16 @@ Execute o JAR a partir da raiz do projeto, para que `./calculadora/db` seja enco
 
 ---
 
+## Autenticação do servidor do RTC em prática
+
+A API exige `Authorization: Bearer <token>` nas requisições. Uma credencial ausente ou incorreta recebe HTTP 401.
+
+1. Gere um token aleatório de 32 bytes e salve o texto hexadecimal como segredo `RTC_API_TOKEN` no servidor que chama a API.
+2. No Render, configure `RTC_API_TOKEN_SHA256` com o SHA-256 do texto do token, sem quebra de linha, em 64 caracteres hexadecimais.
+3. Publique a versão que inclui o filtro e teste as requisições autorizadas e anônimas antes de habilitar o uso no site.
+
+Para execução local, defina `RTC_API_TOKEN` antes de iniciar a aplicação. Quando informado, `RTC_API_TOKEN_SHA256` tem precedência. Na ausência das duas variáveis, a API recusa requisições. A documentação OpenAPI também exige autenticação.
+
 ## Referências
 
 - [Code of conduct](https://www.contributor-covenant.org)
